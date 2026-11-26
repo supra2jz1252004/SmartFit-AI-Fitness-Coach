@@ -1,0 +1,54 @@
+/* Main application only. LandingPage/style.css is intentionally untouched. */
+.stApp{background:var(--sf-bg);color:var(--sf-text)}
+[data-testid="stSidebar"]{background:var(--sf-panel);border-right:1px solid var(--sf-border)}
+.block-container{max-width:1280px;padding-top:2rem;padding-bottom:3rem}
+h1,h2,h3{letter-spacing:-.035em;font-weight:650!important}h1{font-size:2rem!important}h2{font-size:1.55rem!important}
+[data-testid="stMetric"]{background:var(--sf-panel);border:1px solid var(--sf-border);border-radius:18px;padding:18px 20px;box-shadow:0 5px 18px #00000009}
+[data-testid="stMetricLabel"]{color:var(--sf-muted)}[data-testid="stMetricValue"]{font-weight:650;letter-spacing:-.04em}
+[data-testid="stVerticalBlockBorderWrapper"]>div{border-radius:18px!important;border-color:var(--sf-border)!important}
+.stButton>button,.stFormSubmitButton>button,.stDownloadButton>button{border-radius:11px;min-height:42px;transition:transform .15s ease}
+.stButton>button:hover{transform:translateY(-1px)}button:focus-visible,a:focus-visible{outline:3px solid #38ddb0!important;outline-offset:3px}
+[data-testid="stSidebar"] [data-testid="stRadio"] label{padding:9px 4px;border-radius:10px}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover{background:#38ddb016}
+.stCaption{color:var(--sf-muted)}[data-testid="stChatMessage"]{border-radius:16px;background:var(--sf-panel)}
+[data-testid="stMarkdownContainer"],[data-testid="stWidgetLabel"],[data-testid="stMetricValue"],h1,h2,h3{color:var(--sf-text)}
+[data-baseweb="input"],[data-baseweb="textarea"],[data-baseweb="select"]>div,input,textarea{background-color:var(--sf-panel);color:var(--sf-text)}
+.stButton>button,.stDownloadButton>button{background-color:var(--sf-panel);color:var(--sf-text);border-color:var(--sf-border)}
+button[kind="primary"],button[kind="primaryFormSubmit"]{background:#38ddb0!important;color:#09251b!important}
+@media(max-width:640px){.block-container{padding:1rem}.stApp h1{font-size:1.8rem!important}[data-testid="stMetric"]{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* SmartFit training workspace: restrained surfaces, readable metrics, clear rhythm. */
+.block-container{max-width:1200px;padding-bottom:7rem}
+h1{line-height:1.2!important;margin-bottom:.5rem!important}h2{margin-top:1rem!important}
+[data-testid="stSidebar"] .stCaption{letter-spacing:.05em;font-size:.72rem}
+[data-testid="stSidebar"] [data-testid="stRadio"] label{padding:12px 10px;min-height:46px}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked){background:#38ddb01c;box-shadow:inset 3px 0 #38ddb0}
+[data-testid="stMetric"]{box-shadow:none;border-radius:12px;border-top:2px solid #38ddb052}
+[data-testid="stMetricValue"]{font-variant-numeric:tabular-nums;font-size:1.9rem}
+[data-testid="stForm"]{border-color:var(--sf-border);border-radius:14px;padding:20px}
+[data-testid="stExpander"]{border-color:var(--sf-border);border-radius:12px}
+[data-baseweb="select"]>div,[data-baseweb="input"]{border-radius:9px}
+[data-testid="stCaptionContainer"]{color:var(--sf-muted);line-height:1.6}
+hr{border-color:var(--sf-border)!important}
+.sf-heatmap-scroll{overflow-x:auto;padding:20px 4px 8px;scrollbar-color:#356d5b transparent}
+.sf-heatmap{display:grid;grid-template-columns:36px auto;grid-template-rows:23px auto;width:max-content;gap:5px 8px}
+.sf-months{grid-column:2;grid-row:1;display:grid;grid-template-rows:20px;grid-template-columns:repeat(var(--weeks),12px);gap:4px;color:var(--sf-muted);font-size:11px}
+.sf-months span{overflow:visible;white-space:nowrap;line-height:20px;align-self:start}
+.sf-weekdays{grid-column:1;grid-row:2;display:grid;grid-template-rows:repeat(7,12px);gap:4px;font-size:10px;line-height:12px;color:var(--sf-muted)}
+.sf-days{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(var(--weeks),12px);grid-template-rows:repeat(7,12px);gap:4px}
+.sf-day{box-sizing:border-box;display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #ffffff0a;position:relative}
+.sf-level-0{background:#24352f}.sf-level-1{background:#1c674d}.sf-level-2{background:#279a70}.sf-level-3{background:#35c58b}.sf-level-4{background:#72ebaf}
+.sf-day:focus-visible{outline:2px solid #99f5d6;outline-offset:2px}
+.sf-day:hover{outline:1px solid #99f5d6}
+.sf-legend{display:flex;align-items:center;justify-content:flex-end;gap:5px;color:var(--sf-muted);font-size:11px;margin:6px 0 12px}
+@media(max-width:640px){[data-testid="stMetricValue"]{font-size:1.5rem}.block-container{padding-bottom:6rem}[data-testid="stForm"]{padding:12px}}
+[data-testid="stMain"]{container-type:inline-size}
+@container (max-width:700px){
+  [data-testid="stHorizontalBlock"]{flex-wrap:wrap}
+  [data-testid="stHorizontalBlock"]>[data-testid="stColumn"]{min-width:min(100%,250px);flex:1 1 250px}
+}
+[data-testid="stMetricLabel"] p,[data-testid="stMetricValue"]>div{white-space:normal;overflow:visible;text-overflow:clip}
+
+
+.sf-padding{visibility:hidden;pointer-events:none}

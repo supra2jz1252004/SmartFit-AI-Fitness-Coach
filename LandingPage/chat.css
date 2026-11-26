@@ -1,0 +1,37 @@
+/* Isolated assistant styles: the original landing stylesheet is unchanged. */
+#sf-chat-toggle{position:fixed;right:24px;bottom:24px;z-index:1001;border:1px solid #efb427;background:#efb427;color:#10120d;border-radius:30px;padding:14px 20px;font:600 14px system-ui;cursor:pointer;box-shadow:0 8px 35px #0005}
+#sf-chat{position:fixed;right:24px;bottom:85px;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 115px);z-index:1002;background:#141714;color:#eef3e9;border:1px solid #596147;border-radius:20px;box-shadow:0 15px 60px #0009;padding:18px;font:14px/1.5 system-ui;display:flex;flex-direction:column;gap:9px;box-sizing:border-box}
+#sf-chat[hidden]{display:none}#sf-chat *{box-sizing:border-box}#sf-chat header{display:flex;align-items:center;justify-content:space-between}#sf-chat button{background:#352b17;color:#ffe6a6;border:1px solid #716041;border-radius:9px;padding:8px 11px;cursor:pointer;font:inherit}#sf-chat button:disabled{opacity:.5;cursor:wait}#sf-chat a{color:#efb427}#sf-chat p{margin:0;font-size:12px;color:#c3cbbd}#sf-chat input{width:100%;padding:11px;border:1px solid #728362;border-radius:9px;background:#222820;color:#fff;font:inherit}#sf-chat form{display:flex;gap:6px}#sf-chat-log{overflow-y:auto;min-height:100px;max-height:280px;display:flex;flex-direction:column;gap:8px}#sf-chat-log div{padding:10px;border-radius:10px;background:#2b271f;white-space:pre-wrap;overflow-wrap:anywhere}#sf-chat-log .sf-user{background:#45381d}#sf-chat-tools{display:flex;gap:6px;flex-wrap:wrap}#sf-chat :focus-visible,#sf-chat-toggle:focus-visible{outline:3px solid #efb427;outline-offset:3px}@media(max-width:480px){#sf-chat{right:16px}#sf-chat-toggle{right:16px;bottom:16px}}
+
+/* Shared additions preserve the original compact panel's palette and geometry. */
+#sf-chat [hidden]{display:none!important}
+#sf-quick{display:flex;flex-wrap:wrap;gap:5px}#sf-quick button{font-size:11px;padding:5px 7px}
+#sf-chat header{gap:6px}#sf-chat header strong{margin-right:auto}
+#sf-chat #sf-chat-log{flex:1;flex-shrink:1;min-height:65px}
+#sf-chat.sf-expanded{width:min(780px,calc(100vw - 32px));height:calc(100dvh - 120px)}
+#sf-chat.sf-expanded #sf-chat-log{max-height:none}
+#sf-drafts{overflow:auto;max-height:210px;flex-shrink:0}.sf-draft{border:1px solid #716041;border-radius:10px;padding:10px;margin-top:6px}.sf-draft button{margin:6px 5px 0 0}
+#sf-chat #sf-loading{color:#ffe6a6;font-size:12px}
+#sf-chat-toggle{z-index:10001}#sf-chat{z-index:10002}
+@keyframes sf-open{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#sf-chat{animation:none}}
+@media(max-height:650px){#sf-chat{padding:12px;gap:5px}#sf-drafts{max-height:100px}#sf-chat #sf-chat-log{max-height:160px}}
+
+#sf-chat.sf-personal{max-height:calc(100dvh - 165px)}
+#sf-chat.sf-personal.sf-expanded{height:calc(100dvh - 165px)}
+#sf-chat{overflow:auto}#sf-chat-log a{overflow-wrap:anywhere}
+
+/* Open/close never changes document layout. Keep the DOM mounted through replies. */
+#sf-chat{opacity:0;transform:translateY(8px) scale(.985);transform-origin:bottom right;transition:opacity 220ms ease,transform 220ms ease,width 220ms ease,height 220ms ease;pointer-events:none}
+#sf-chat.sf-visible{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;animation:sf-open 220ms ease-out}
+#sf-chat-log .sf-assistant,#sf-chat-log .sf-user{white-space:normal}
+#sf-chat-log p{font-size:14px;line-height:1.6;margin:6px 0;color:inherit}
+#sf-chat-log h3,#sf-chat-log h4,#sf-chat-log h5,#sf-chat-log h6{font-size:15px;line-height:1.4;margin:10px 0 4px}
+#sf-chat-log ul,#sf-chat-log ol{margin:6px 0;padding-left:22px}
+#sf-chat-log code{background:#0003;padding:2px 4px;border-radius:3px}
+#sf-chat.sf-personal{background:#10221e;border-color:#35554c}
+#sf-chat.sf-personal button{background:#1a3930;border-color:#417264;color:#c5f8e6}
+#sf-chat.sf-personal a{color:#6fe6be}
+@media(prefers-reduced-motion:reduce){#sf-chat,#sf-chat.sf-visible{animation:none;transition:none}}
+
+#sf-chat-toggle.sf-personal{background:#38ddb0;border-color:#38ddb0;color:#09251b}#sf-chat.sf-personal :focus-visible{outline-color:#38ddb0}

@@ -1,0 +1,39 @@
+# Local deployment only; publish through an HTTPS reverse proxy for production.
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8501:8501"]
+    env_file: ["./Main App/.env"]
+    environment:
+      SMARTFIT_DB_PATH: /data/smartfit.db
+    volumes:
+      - smartfit-data:/data
+      - "./Main App/.streamlit/secrets.toml:/opt/smartfit/.streamlit/secrets.toml:ro"
+    restart: unless-stopped
+  public-api:
+    build: .
+    command: ["python", "-m", "uvicorn", "public_api:app", "--host", "0.0.0.0", "--port", "8001", "--no-access-log"]
+    ports: ["127.0.0.1:8001:8001"]
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      SMARTFIT_APP_URL: ${SMARTFIT_APP_URL:-http://localhost:8501}
+      SMARTFIT_CORS_ORIGINS: ${SMARTFIT_CORS_ORIGINS:-http://localhost:8000}
+    restart: unless-stopped
+  worker:
+    build: .
+    command: ["python", "worker.py"]
+    env_file: ["./Main App/.env"]
+    environment:
+      SMARTFIT_DB_PATH: /data/smartfit.db
+    volumes:
+      - smartfit-data:/data
+    restart: unless-stopped
+  landing:
+    image: nginx:stable-alpine
+    ports: ["127.0.0.1:8000:80"]
+    volumes:
+      - "./LandingPage:/usr/share/nginx/html:ro"
+    restart: unless-stopped
+volumes:
+  smartfit-data:

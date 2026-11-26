@@ -1,0 +1,14 @@
+**/venv
+**/.venv
+**/__pycache__
+**/.env
+**/secrets.toml
+**/*token*.json
+**/*.db
+**/*.db-*
+**/*.sqlite*
+.git
+.pytest_cache
+.ruff_cache
+work
+evaluation/*.json

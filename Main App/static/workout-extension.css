@@ -1,0 +1,15 @@
+/* Workout-only display sizing. Capture resolution and inference stay original. */
+.block-container{max-width:1180px!important;padding:18px 24px!important}
+.block-container h1{font-size:1.55rem;line-height:1.2;margin:0}
+.block-container h3{font-size:1.15rem;margin:0}
+.block-container h4{font-size:.9rem;margin:0 0 10px;color:#aaa}
+[data-testid="stMetric"]{padding:8px 10px}
+[data-testid="stMetricValue"]{font-size:1.3rem!important}
+[data-testid="stMetric"] div{display:block}
+[data-testid="stVerticalBlock"]{gap:.55rem}
+[data-testid="stAlert"]{padding:.45rem}
+@media(max-width:700px){
+ .block-container{padding:16px!important}
+ [data-testid="stHorizontalBlock"]{flex-wrap:wrap}
+ [data-testid="stHorizontalBlock"]>[data-testid="stColumn"]{min-width:140px}
+}

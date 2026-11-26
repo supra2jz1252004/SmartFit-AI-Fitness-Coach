@@ -1,0 +1,14 @@
+# Replace domains with your own. Caddy manages HTTPS certificates.
+# Run on the same host as the loopback-bound compose services.
+fit.example.com {
+    reverse_proxy 127.0.0.1:8000
+}
+app.fit.example.com {
+    reverse_proxy 127.0.0.1:8501
+}
+api.fit.example.com {
+    request_body {
+        max_size 8KB
+    }
+    reverse_proxy 127.0.0.1:8001
+}

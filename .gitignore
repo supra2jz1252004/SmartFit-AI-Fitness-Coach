@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.venv/
+*.pyo
+.env
+.env.*
+!.env.example
+**/.streamlit/secrets.toml
+**/*token*.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database
+Main App/data.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.db
+!tests/fixtures/*.json
+.pytest_cache/
+.ruff_cache/
+coverage.xml
+.coverage
+work/
+
+# Logs
+*.log
